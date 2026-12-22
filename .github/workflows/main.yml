@@ -14,7 +14,6 @@ jobs:
       - name: Descomprimir proyecto
         run: |
           unzip AsistenteGranTruco_ProyectoAndroid_con_compilacion_nube.zip -d proyecto
-          find proyecto -name gradlew
 
       - name: Preparar Java
         uses: actions/setup-java@v4
@@ -24,7 +23,7 @@ jobs:
 
       - name: Compilar APK
         run: |
-          cd proyecto
+          cd proyecto/AsistenteGranTruco
           chmod +x gradlew
           ./gradlew assembleDebug
 
@@ -32,4 +31,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Asistente-Gran-Truco-APK
-          path: proyecto/**/build/outputs/apk/debug/*.apk
+          path: proyecto/AsistenteGranTruco/app/build/outputs/apk/debug/*.apk
